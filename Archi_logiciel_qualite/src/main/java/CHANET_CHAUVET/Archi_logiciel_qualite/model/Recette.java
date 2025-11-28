@@ -14,7 +14,11 @@ public class Recette {
 
     private String description;
 
-    @OneToMany(mappedBy = "recette", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(
+        mappedBy = "recette",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
     private List<Ingredient> ingredients;
 
     public Recette() {
