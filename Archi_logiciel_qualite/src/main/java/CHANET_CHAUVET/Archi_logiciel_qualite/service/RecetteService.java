@@ -1,3 +1,12 @@
+package CHANET_CHAUVET.Archi_logiciel_qualite.service;
+
+import CHANET_CHAUVET.Archi_logiciel_qualite.model.Recette;
+import CHANET_CHAUVET.Archi_logiciel_qualite.repository.RecetteRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
 @Service
 public class RecetteService {
 
