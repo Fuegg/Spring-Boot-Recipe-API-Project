@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: CHANET_CHAUVET.Archi_logiciel_qualite.ArchiLogicielQualiteApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.515 s -- in CHANET_CHAUVET.Archi_logiciel_qualite.ArchiLogicielQualiteApplicationTests
