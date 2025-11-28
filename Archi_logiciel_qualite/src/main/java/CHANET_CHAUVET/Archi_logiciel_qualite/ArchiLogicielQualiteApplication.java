@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ArchiLogicielQualiteApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ArchiLogicielQualiteApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(ArchiLogicielQualiteApplication.class, args);
+    }
 }
