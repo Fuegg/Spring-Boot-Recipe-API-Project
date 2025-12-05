@@ -1,9 +1,0 @@
-/mnt/local.isima.fr/machauvet10/ZZ2/archi_logicielle/architecture-logicielle/Archi_logiciel_qualite/src/main/java/CHANET_CHAUVET/Archi_logiciel_qualite/ArchiLogicielQualiteApplication.java
-/mnt/local.isima.fr/machauvet10/ZZ2/archi_logicielle/architecture-logicielle/Archi_logiciel_qualite/src/main/java/CHANET_CHAUVET/Archi_logiciel_qualite/service/IngredientService.java
-/mnt/local.isima.fr/machauvet10/ZZ2/archi_logicielle/architecture-logicielle/Archi_logiciel_qualite/src/main/java/CHANET_CHAUVET/Archi_logiciel_qualite/model/Ingredient.java
-/mnt/local.isima.fr/machauvet10/ZZ2/archi_logicielle/architecture-logicielle/Archi_logiciel_qualite/src/main/java/CHANET_CHAUVET/Archi_logiciel_qualite/controller/RecetteController.java
-/mnt/local.isima.fr/machauvet10/ZZ2/archi_logicielle/architecture-logicielle/Archi_logiciel_qualite/src/main/java/CHANET_CHAUVET/Archi_logiciel_qualite/model/Recette.java
-/mnt/local.isima.fr/machauvet10/ZZ2/archi_logicielle/architecture-logicielle/Archi_logiciel_qualite/src/main/java/CHANET_CHAUVET/Archi_logiciel_qualite/repository/RecetteRepository.java
-/mnt/local.isima.fr/machauvet10/ZZ2/archi_logicielle/architecture-logicielle/Archi_logiciel_qualite/src/main/java/CHANET_CHAUVET/Archi_logiciel_qualite/repository/IngredientRepository.java
-/mnt/local.isima.fr/machauvet10/ZZ2/archi_logicielle/architecture-logicielle/Archi_logiciel_qualite/src/main/java/CHANET_CHAUVET/Archi_logiciel_qualite/controller/IngredientController.java
-/mnt/local.isima.fr/machauvet10/ZZ2/archi_logicielle/architecture-logicielle/Archi_logiciel_qualite/src/main/java/CHANET_CHAUVET/Archi_logiciel_qualite/service/RecetteService.java
