@@ -2,10 +2,9 @@ package CHANET_CHAUVET.Archi_logiciel_qualite.controller;
 
 import CHANET_CHAUVET.Archi_logiciel_qualite.model.Ingredient;
 import CHANET_CHAUVET.Archi_logiciel_qualite.service.IngredientService;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/ingredients")

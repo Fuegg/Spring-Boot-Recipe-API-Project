@@ -3,8 +3,6 @@ package CHANET_CHAUVET.Archi_logiciel_qualite.model;
 import jakarta.persistence.*;
 import java.util.List;
 
-
-
 @Entity
 public class Ingredient {
 
