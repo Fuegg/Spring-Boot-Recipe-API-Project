@@ -25,7 +25,6 @@ Exemple du json pour ajouter une recette :
 
 sinon : http://localhost:8080/api/recettes
 
-utiliser prettier : 
+utiliser prettier :
 npx prettier --check .
 npx prettier --write .
-
