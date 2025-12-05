@@ -10,8 +10,11 @@ import java.util.List;
 @Service
 public class RecetteService {
 
-    @Autowired
-    private RecetteRepository recetteRepository;
+    private final RecetteRepository recetteRepository;
+
+    public RecetteService(RecetteRepository recetteRepository) {
+        this.recetteRepository = recetteRepository;
+    }
 
     public List<Recette> findAll() {
         return recetteRepository.findAll();
@@ -22,8 +25,15 @@ public class RecetteService {
                 .orElseThrow(() -> new RuntimeException("Recette non trouvée"));
     }
 
-    public Recette save(Recette recette) {
+    public Recette create(Recette recette) {
         return recetteRepository.save(recette);
+    }
+
+    public Recette update(Long id, Recette recette) {
+        Recette existing = findById(id);
+        existing.setNom(recette.getNom());
+        existing.setIngredients(recette.getIngredients());
+        return recetteRepository.save(existing);
     }
 
     public void delete(Long id) {

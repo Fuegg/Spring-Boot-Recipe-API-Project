@@ -11,35 +11,32 @@ import java.util.List;
 @RequestMapping("/api/ingredients")
 public class IngredientController {
 
-    @Autowired
-    private IngredientService ingredientService;
+    private final IngredientService ingredientService;
 
-    // Récupérer tous les ingrédients
+    public IngredientController(IngredientService ingredientService) {
+        this.ingredientService = ingredientService;
+    }
+
     @GetMapping
     public List<Ingredient> getAll() {
         return ingredientService.findAll();
     }
 
-    // Récupérer un ingrédient par ID
     @GetMapping("/{id}")
     public Ingredient getById(@PathVariable Long id) {
         return ingredientService.findById(id);
     }
 
-    // Créer un nouvel ingrédient
     @PostMapping
     public Ingredient create(@RequestBody Ingredient ingredient) {
-        return ingredientService.save(ingredient);
+        return ingredientService.create(ingredient);  // ✅ utiliser create()
     }
 
-    // Mettre à jour un ingrédient existant
     @PutMapping("/{id}")
     public Ingredient update(@PathVariable Long id, @RequestBody Ingredient ingredient) {
-        ingredient.setId(id);
-        return ingredientService.save(ingredient);
+        return ingredientService.update(id, ingredient);  // ✅ utiliser update()
     }
 
-    // Supprimer un ingrédient
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         ingredientService.delete(id);
