@@ -1,7 +1,27 @@
 # Architecture Logicielle
 
-- mvn clean install pour les bonnes dépendances
-- h2database pour avoir une base de données en mémoire directement, c'est + pratique  
-- prettier pour java : github de jhipster : prettier-java
-    - "npx prettier --check ." : pour vérifier si les fichiers sont formatés selon nos règles
-    - "npx prettier --write ." : pour les corriger
+mvn clean install pour les bonnes dépendances
+h2database pour avoir une base de données en mémoire directement, c'est + pratique  
+
+pour voir les recettes avec swagger : http://localhost:8080/swagger-ui/index.html
+Exemple du json pour ajouter une recette : 
+{
+  "id": 0,
+  "nom": "steak frite",
+  "description": "miam",
+  "ingredients": [
+    {
+      "id": 1,
+      "nom": "steak",
+      "quantite": "200g"
+    },
+    {
+      "id": 2,
+      "nom": "frites",
+      "quantite": "150g"
+    }
+  ]
+}
+
+
+sinon : http://localhost:8080/api/recettes

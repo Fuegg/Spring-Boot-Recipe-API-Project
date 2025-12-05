@@ -1,0 +1,43 @@
+package CHANET_CHAUVET.Archi_logiciel_qualite.controller;
+
+import CHANET_CHAUVET.Archi_logiciel_qualite.model.Ingredient;
+import CHANET_CHAUVET.Archi_logiciel_qualite.service.IngredientService;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/ingredients")
+public class IngredientController {
+
+    private final IngredientService ingredientService;
+
+    public IngredientController(IngredientService ingredientService) {
+        this.ingredientService = ingredientService;
+    }
+
+    @GetMapping
+    public List<Ingredient> getAll() {
+        return ingredientService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Ingredient getById(@PathVariable Long id) {
+        return ingredientService.findById(id);
+    }
+
+    @PostMapping
+    public Ingredient create(@RequestBody Ingredient ingredient) {
+        return ingredientService.create(ingredient);  // ✅ utiliser create()
+    }
+
+    @PutMapping("/{id}")
+    public Ingredient update(@PathVariable Long id, @RequestBody Ingredient ingredient) {
+        return ingredientService.update(id, ingredient);  // ✅ utiliser update()
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        ingredientService.delete(id);
+    }
+}
