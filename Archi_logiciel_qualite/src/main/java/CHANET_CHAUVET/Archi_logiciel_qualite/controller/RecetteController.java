@@ -2,16 +2,17 @@ package CHANET_CHAUVET.Archi_logiciel_qualite.controller;
 
 import CHANET_CHAUVET.Archi_logiciel_qualite.model.Recette;
 import CHANET_CHAUVET.Archi_logiciel_qualite.service.RecetteService;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/recettes")
 public class RecetteController {
 
-    @Autowired
-    private RecetteService recetteService;
+    private final RecetteService recetteService;
+
+    public RecetteController(RecetteService recetteService) {
+        this.recetteService = recetteService;
+    }
 
     @GetMapping
     public List<Recette> getAll() {
@@ -25,13 +26,12 @@ public class RecetteController {
 
     @PostMapping
     public Recette create(@RequestBody Recette recette) {
-        return recetteService.save(recette);
+        return recetteService.create(recette);
     }
 
     @PutMapping("/{id}")
     public Recette update(@PathVariable Long id, @RequestBody Recette recette) {
-        recette.setId(id);
-        return recetteService.save(recette);
+        return recetteService.update(id, recette);
     }
 
     @DeleteMapping("/{id}")

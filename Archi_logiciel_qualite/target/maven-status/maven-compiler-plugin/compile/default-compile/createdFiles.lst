@@ -5,3 +5,5 @@ CHANET_CHAUVET/Archi_logiciel_qualite/service/RecetteService.class
 CHANET_CHAUVET/Archi_logiciel_qualite/controller/RecetteController.class
 CHANET_CHAUVET/Archi_logiciel_qualite/ArchiLogicielQualiteApplication.class
 CHANET_CHAUVET/Archi_logiciel_qualite/model/Ingredient.class
+CHANET_CHAUVET/Archi_logiciel_qualite/controller/IngredientController.class
+CHANET_CHAUVET/Archi_logiciel_qualite/service/IngredientService.class
