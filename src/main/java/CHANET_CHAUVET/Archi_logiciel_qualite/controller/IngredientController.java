@@ -28,12 +28,15 @@ public class IngredientController {
 
     @PostMapping
     public Ingredient create(@RequestBody Ingredient ingredient) {
-        return ingredientService.create(ingredient);  // ✅ utiliser create()
+        return ingredientService.create(ingredient); // ✅ utiliser create()
     }
 
     @PutMapping("/{id}")
-    public Ingredient update(@PathVariable Long id, @RequestBody Ingredient ingredient) {
-        return ingredientService.update(id, ingredient);  // ✅ utiliser update()
+    public Ingredient update(
+        @PathVariable Long id,
+        @RequestBody Ingredient ingredient
+    ) {
+        return ingredientService.update(id, ingredient); // ✅ utiliser update()
     }
 
     @DeleteMapping("/{id}")

@@ -1,19 +1,19 @@
 {
-  "name": "archi_logiciel_qualite",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "prepare": "husky"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "devDependencies": {
-    "husky": "^9.1.7",
-    "prettier": "3.7.1",
-    "prettier-plugin-java": "^2.7.7"
-  }
+    "name": "archi_logiciel_qualite",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "prepare": "husky"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "devDependencies": {
+        "husky": "^9.1.7",
+        "prettier": "3.7.1",
+        "prettier-plugin-java": "^2.7.7"
+    }
 }

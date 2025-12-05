@@ -2,9 +2,8 @@ package CHANET_CHAUVET.Archi_logiciel_qualite.controller;
 
 import CHANET_CHAUVET.Archi_logiciel_qualite.model.Recette;
 import CHANET_CHAUVET.Archi_logiciel_qualite.service.RecetteService;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/recettes")

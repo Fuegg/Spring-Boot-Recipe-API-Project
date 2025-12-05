@@ -2,9 +2,8 @@ package CHANET_CHAUVET.Archi_logiciel_qualite.service;
 
 import CHANET_CHAUVET.Archi_logiciel_qualite.model.Ingredient;
 import CHANET_CHAUVET.Archi_logiciel_qualite.repository.IngredientRepository;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 @Service
 public class IngredientService {
@@ -20,8 +19,9 @@ public class IngredientService {
     }
 
     public Ingredient findById(Long id) {
-        return ingredientRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Ingrédient non trouvé"));
+        return ingredientRepository
+            .findById(id)
+            .orElseThrow(() -> new RuntimeException("Ingrédient non trouvé"));
     }
 
     public Ingredient create(Ingredient ingredient) {
