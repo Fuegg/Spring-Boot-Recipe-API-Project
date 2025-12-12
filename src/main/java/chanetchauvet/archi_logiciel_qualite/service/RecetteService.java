@@ -5,30 +5,67 @@ import chanetchauvet.archi_logiciel_qualite.repository.RecetteRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
+/**
+ * Service pour gérer les opérations liées aux Recettes.
+ * Il encapsule la logique métier et l'accès au repository.
+ *
+ * @since 0.0.1
+ */
 @Service
 public class RecetteService {
 
-    private final RecetteRepository repo;
+    /**
+     * Repository pour accéder aux données des recettes.
+     */
+    private final RecetteRepository repository;
 
-    public RecetteService(RecetteRepository repo) {
-        this.repo = repo;
+    /**
+     * Constructeur pour l'injection de dépendances.
+     *
+     * @param repository le repository des recettes
+     */
+    public RecetteService(final RecetteRepository repository) {
+        this.repository = repository;
     }
 
+    /**
+     * Retourne toutes les recettes.
+     *
+     * @return liste de toutes les recettes
+     */
     public List<Recette> findAll() {
-        return repo.findAll();
+        return repository.findAll();
     }
 
-    public Recette findById(Long id) {
-        return repo
+    /**
+     * Recherche une recette par son identifiant.
+     *
+     * @param id identifiant de la recette
+     * @return la recette trouvée
+     * @throws RuntimeException si la recette n'existe pas
+     */
+    public Recette findById(final Long id) {
+        return repository
             .findById(id)
             .orElseThrow(() -> new RuntimeException("Recette non trouvée"));
     }
 
-    public Recette save(Recette recette) {
-        return repo.save(recette);
+    /**
+     * Sauvegarde ou met à jour une recette.
+     *
+     * @param recette la recette à sauvegarder
+     * @return la recette sauvegardée
+     */
+    public Recette save(final Recette recette) {
+        return repository.save(recette);
     }
 
-    public void delete(Long id) {
-        repo.deleteById(id);
+    /**
+     * Supprime une recette par son identifiant.
+     *
+     * @param id identifiant de la recette à supprimer
+     */
+    public void delete(final Long id) {
+        repository.deleteById(id);
     }
 }
