@@ -1,7 +1,7 @@
-package CHANET_CHAUVET.Archi_logiciel_qualite.service;
+package chanetchauvet.archi_logiciel_qualite.service;
 
-import CHANET_CHAUVET.Archi_logiciel_qualite.model.Ingredient;
-import CHANET_CHAUVET.Archi_logiciel_qualite.repository.IngredientRepository;
+import chanetchauvet.archi_logiciel_qualite.model.Ingredient;
+import chanetchauvet.archi_logiciel_qualite.repository.IngredientRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
 

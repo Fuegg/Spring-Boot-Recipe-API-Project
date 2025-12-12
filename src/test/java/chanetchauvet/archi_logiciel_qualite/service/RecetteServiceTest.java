@@ -1,9 +1,9 @@
-package CHANET_CHAUVET.Archi_logiciel_qualite.service;
+package chanetchauvet.archi_logiciel_qualite.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import CHANET_CHAUVET.Archi_logiciel_qualite.model.Recette;
-import CHANET_CHAUVET.Archi_logiciel_qualite.repository.RecetteRepository;
+import chanetchauvet.archi_logiciel_qualite.model.Recette;
+import chanetchauvet.archi_logiciel_qualite.repository.RecetteRepository;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;

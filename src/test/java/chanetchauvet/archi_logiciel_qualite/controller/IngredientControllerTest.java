@@ -1,11 +1,11 @@
-package CHANET_CHAUVET.Archi_logiciel_qualite.controller;
+package chanetchauvet.archi_logiciel_qualite.controller;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import CHANET_CHAUVET.Archi_logiciel_qualite.model.Ingredient;
-import CHANET_CHAUVET.Archi_logiciel_qualite.service.IngredientService;
+import chanetchauvet.archi_logiciel_qualite.model.Ingredient;
+import chanetchauvet.archi_logiciel_qualite.service.IngredientService;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
