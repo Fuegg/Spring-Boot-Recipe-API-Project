@@ -1,0 +1,34 @@
+stages:
+    - build
+    - test
+    - quality
+
+variables:
+    MAVEN_CLI_OPTS: '-B -V'
+
+before_script:
+    - 'export PATH=$PATH:/usr/local/maven/bin'
+
+# Étape 1 : Build du projet
+build:
+    stage: build
+    image: maven:3.9.3-eclipse-temurin-17
+    script:
+        - mvn $MAVEN_CLI_OPTS clean compile
+    artifacts:
+        paths:
+            - target/
+
+# Étape 2 : Tests unitaires
+test:
+    stage: test
+    image: maven:3.9.3-eclipse-temurin-17
+    script:
+        - mvn $MAVEN_CLI_OPTS test
+
+# Étape 3 : Analyse de qualité avec Qulice
+quality:
+    stage: quality
+    image: maven:3.9.3-eclipse-temurin-17
+    script:
+        - mvn $MAVEN_CLI_OPTS qulice:check
