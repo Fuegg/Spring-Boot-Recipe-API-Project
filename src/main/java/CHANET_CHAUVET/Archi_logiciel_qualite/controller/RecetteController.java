@@ -27,12 +27,13 @@ public class RecetteController {
 
     @PostMapping
     public Recette create(@RequestBody Recette recette) {
-        return recetteService.create(recette);
+        return recetteService.save(recette); // save pour créer
     }
 
     @PutMapping("/{id}")
     public Recette update(@PathVariable Long id, @RequestBody Recette recette) {
-        return recetteService.update(id, recette);
+        recette.setId(id); // définir l’ID pour mettre à jour
+        return recetteService.save(recette); // save pour mettre à jour
     }
 
     @DeleteMapping("/{id}")

@@ -8,34 +8,28 @@ import org.springframework.stereotype.Service;
 @Service
 public class IngredientService {
 
-    private final IngredientRepository ingredientRepository;
+    private final IngredientRepository repo;
 
-    public IngredientService(IngredientRepository ingredientRepository) {
-        this.ingredientRepository = ingredientRepository;
+    // Constructeur pour l’injection de dépendances (Mockito peut l’utiliser)
+    public IngredientService(IngredientRepository repo) {
+        this.repo = repo;
     }
 
     public List<Ingredient> findAll() {
-        return ingredientRepository.findAll();
+        return repo.findAll();
     }
 
     public Ingredient findById(Long id) {
-        return ingredientRepository
+        return repo
             .findById(id)
-            .orElseThrow(() -> new RuntimeException("Ingrédient non trouvé"));
+            .orElseThrow(() -> new RuntimeException("Ingredient non trouvé"));
     }
 
-    public Ingredient create(Ingredient ingredient) {
-        return ingredientRepository.save(ingredient);
-    }
-
-    public Ingredient update(Long id, Ingredient ingredient) {
-        Ingredient existing = findById(id);
-        existing.setNom(ingredient.getNom());
-        existing.setQuantite(ingredient.getQuantite());
-        return ingredientRepository.save(existing);
+    public Ingredient save(Ingredient ingredient) {
+        return repo.save(ingredient);
     }
 
     public void delete(Long id) {
-        ingredientRepository.deleteById(id);
+        repo.deleteById(id);
     }
 }
