@@ -28,7 +28,7 @@ public class IngredientController {
 
     @PostMapping
     public Ingredient create(@RequestBody Ingredient ingredient) {
-        return ingredientService.create(ingredient); // ✅ utiliser create()
+        return ingredientService.save(ingredient); // <-- save pour créer
     }
 
     @PutMapping("/{id}")
@@ -36,7 +36,8 @@ public class IngredientController {
         @PathVariable Long id,
         @RequestBody Ingredient ingredient
     ) {
-        return ingredientService.update(id, ingredient); // ✅ utiliser update()
+        ingredient.setId(id); // définis l'ID pour mettre à jour
+        return ingredientService.save(ingredient); // <-- save pour mettre à jour
     }
 
     @DeleteMapping("/{id}")
