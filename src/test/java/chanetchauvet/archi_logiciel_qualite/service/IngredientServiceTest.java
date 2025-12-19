@@ -1,45 +1,63 @@
+/*
+ * Bloc licence
+ */
 package chanetchauvet.archi_logiciel_qualite.service;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 import chanetchauvet.archi_logiciel_qualite.model.Ingredient;
 import chanetchauvet.archi_logiciel_qualite.repository.IngredientRepository;
 import java.util.Optional;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-public class IngredientServiceTest {
+/**
+ * Tests unitaires pour le service IngredientService.
+ * @since 0.0.1
+ */
+final class IngredientServiceTest {
 
+    /**
+     * Repository mocké.
+     */
     private final IngredientRepository repo = Mockito.mock(
         IngredientRepository.class
     );
-    private final IngredientService service = new IngredientService(repo);
+
+    /**
+     * Service à tester.
+     */
+    private final IngredientService service = new IngredientService(this.repo);
 
     @Test
-    void testSave() {
-        Ingredient ing = new Ingredient("Sucre", "100g");
-        Mockito.when(repo.save(ing)).thenReturn(ing);
-
-        Ingredient saved = service.save(ing);
-
-        assertThat(saved.getNom()).isEqualTo("Sucre");
+    void shouldSave() {
+        final Ingredient ingredient = new Ingredient("Sucre", "100g");
+        Mockito.when(this.repo.save(ingredient)).thenReturn(ingredient);
+        final Ingredient saved = this.service.save(ingredient);
+        Assertions.assertEquals(
+            "Sucre",
+            saved.getNom(),
+            "Le nom de l'ingrédient est incorrect"
+        );
     }
 
     @Test
-    void testFindById() {
-        Ingredient ing = new Ingredient("Farine", "200g");
-        ing.setId(1L);
-
-        Mockito.when(repo.findById(1L)).thenReturn(Optional.of(ing));
-
-        Ingredient found = service.findById(1L);
-
-        assertThat(found.getQuantite()).isEqualTo("200g");
+    void shouldFindById() {
+        final Ingredient ingredient = new Ingredient("Farine", "200g");
+        ingredient.setId(1L);
+        Mockito.when(this.repo.findById(1L)).thenReturn(
+            Optional.of(ingredient)
+        );
+        final Ingredient found = this.service.findById(1L);
+        Assertions.assertEquals(
+            "200g",
+            found.getQuantite(),
+            "La quantité est incorrecte"
+        );
     }
 
     @Test
-    void testDelete() {
-        service.delete(1L);
-        Mockito.verify(repo).deleteById(1L);
+    void shouldDelete() {
+        this.service.delete(1L);
+        Mockito.verify(this.repo).deleteById(1L);
     }
 }

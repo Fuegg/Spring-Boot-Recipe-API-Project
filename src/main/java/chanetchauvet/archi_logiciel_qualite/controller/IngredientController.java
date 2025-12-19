@@ -1,3 +1,6 @@
+/*
+ * Bloc licence
+ */
 package chanetchauvet.archi_logiciel_qualite.controller;
 
 import chanetchauvet.archi_logiciel_qualite.model.Ingredient;
@@ -12,42 +15,77 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * Contrôleur pour la gestion des ingrédients.
+ * @since 0.0.1
+ */
 @RestController
 @RequestMapping("/api/ingredients")
-public class IngredientController {
+public final class IngredientController {
 
-    private final IngredientService ingredientService;
+    /**
+     * Service de gestion des ingrédients.
+     */
+    private final IngredientService service;
 
-    public IngredientController(IngredientService ingredientService) {
-        this.ingredientService = ingredientService;
+    /**
+     * Constructeur avec injection de dépendance.
+     * @param service Le service des ingrédients.
+     */
+    public IngredientController(final IngredientService service) {
+        this.service = service;
     }
 
+    /**
+     * Récupère la liste de tous les ingrédients.
+     * @return Une liste d'ingrédients.
+     */
     @GetMapping
     public List<Ingredient> getAll() {
-        return ingredientService.findAll();
+        return this.service.findAll();
     }
 
+    /**
+     * Récupère un ingrédient par son identifiant.
+     * @param id L'identifiant de l'ingrédient.
+     * @return L'ingrédient correspondant.
+     */
     @GetMapping("/{id}")
-    public Ingredient getById(@PathVariable Long id) {
-        return ingredientService.findById(id);
+    public Ingredient getById(@PathVariable final Long id) {
+        return this.service.findById(id);
     }
 
+    /**
+     * Crée un nouvel ingrédient.
+     * @param ingredient L'ingrédient à créer.
+     * @return L'ingrédient créé.
+     */
     @PostMapping
-    public Ingredient create(@RequestBody Ingredient ingredient) {
-        return ingredientService.save(ingredient); // <-- save pour créer
+    public Ingredient create(@RequestBody final Ingredient ingredient) {
+        return this.service.save(ingredient);
     }
 
+    /**
+     * Met à jour un ingrédient existant.
+     * @param id L'identifiant de l'ingrédient à mettre à jour.
+     * @param ingredient Les nouvelles données de l'ingrédient.
+     * @return L'ingrédient mis à jour.
+     */
     @PutMapping("/{id}")
     public Ingredient update(
-        @PathVariable Long id,
-        @RequestBody Ingredient ingredient
+        @PathVariable final Long id,
+        @RequestBody final Ingredient ingredient
     ) {
-        ingredient.setId(id); // définis l'ID pour mettre à jour
-        return ingredientService.save(ingredient); // <-- save pour mettre à jour
+        ingredient.setId(id);
+        return this.service.save(ingredient);
     }
 
+    /**
+     * Supprime un ingrédient.
+     * @param id L'identifiant de l'ingrédient à supprimer.
+     */
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        ingredientService.delete(id);
+    public void delete(@PathVariable final Long id) {
+        this.service.delete(id);
     }
 }

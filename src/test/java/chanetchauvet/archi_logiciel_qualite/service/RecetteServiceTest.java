@@ -1,58 +1,75 @@
+/*
+ * Bloc licence
+ */
 package chanetchauvet.archi_logiciel_qualite.service;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 import chanetchauvet.archi_logiciel_qualite.model.Recette;
 import chanetchauvet.archi_logiciel_qualite.repository.RecetteRepository;
 import java.util.List;
 import java.util.Optional;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-public class RecetteServiceTest {
+/**
+ * Tests unitaires pour le service RecetteService.
+ * @since 0.0.1
+ */
+final class RecetteServiceTest {
 
+    /**
+     * Repository mocké.
+     */
     private final RecetteRepository repo = Mockito.mock(
         RecetteRepository.class
     );
-    private final RecetteService service = new RecetteService(repo);
+
+    /**
+     * Service à tester.
+     */
+    private final RecetteService service = new RecetteService(this.repo);
 
     @Test
-    void testFindAll() {
-        Mockito.when(repo.findAll()).thenReturn(
+    void shouldFindAll() {
+        Mockito.when(this.repo.findAll()).thenReturn(
             List.of(new Recette("Tarte"), new Recette("Pizza"))
         );
-
-        List<Recette> list = service.findAll();
-
-        assertThat(list).hasSize(2);
+        final List<Recette> list = this.service.findAll();
+        Assertions.assertEquals(
+            2,
+            list.size(),
+            "La taille de la liste est incorrecte"
+        );
     }
 
     @Test
-    void testFindById() {
-        Recette r = new Recette("Tarte");
-        r.setId(1L);
-
-        Mockito.when(repo.findById(1L)).thenReturn(Optional.of(r));
-
-        Recette result = service.findById(1L);
-
-        assertThat(result.getNom()).isEqualTo("Tarte");
+    void shouldFindById() {
+        final Recette recette = new Recette("Tarte");
+        recette.setId(1L);
+        Mockito.when(this.repo.findById(1L)).thenReturn(Optional.of(recette));
+        final Recette result = this.service.findById(1L);
+        Assertions.assertEquals(
+            "Tarte",
+            result.getNom(),
+            "Le nom de la recette est incorrect"
+        );
     }
 
     @Test
-    void testSave() {
-        Recette r = new Recette("Salade");
-
-        Mockito.when(repo.save(r)).thenReturn(r);
-
-        Recette saved = service.save(r);
-
-        assertThat(saved.getNom()).isEqualTo("Salade");
+    void shouldSave() {
+        final Recette recette = new Recette("Salade");
+        Mockito.when(this.repo.save(recette)).thenReturn(recette);
+        final Recette saved = this.service.save(recette);
+        Assertions.assertEquals(
+            "Salade",
+            saved.getNom(),
+            "Le nom sauvegardé est incorrect"
+        );
     }
 
     @Test
-    void testDelete() {
-        service.delete(1L);
-        Mockito.verify(repo).deleteById(1L);
+    void shouldDelete() {
+        this.service.delete(1L);
+        Mockito.verify(this.repo).deleteById(1L);
     }
 }

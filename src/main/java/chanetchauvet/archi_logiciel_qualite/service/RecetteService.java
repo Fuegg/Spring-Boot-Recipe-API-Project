@@ -1,3 +1,6 @@
+/*
+ * Bloc licence
+ */
 package chanetchauvet.archi_logiciel_qualite.service;
 
 import chanetchauvet.archi_logiciel_qualite.model.Recette;
@@ -12,7 +15,7 @@ import org.springframework.stereotype.Service;
  * @since 0.0.1
  */
 @Service
-public class RecetteService {
+public final class RecetteService {
 
     /**
      * Repository pour accéder aux données des recettes.
@@ -22,7 +25,7 @@ public class RecetteService {
     /**
      * Constructeur pour l'injection de dépendances.
      *
-     * @param repository le repository des recettes
+     * @param repository Le repository des recettes.
      */
     public RecetteService(final RecetteRepository repository) {
         this.repository = repository;
@@ -31,41 +34,42 @@ public class RecetteService {
     /**
      * Retourne toutes les recettes.
      *
-     * @return liste de toutes les recettes
+     * @return Liste de toutes les recettes.
      */
     public List<Recette> findAll() {
-        return repository.findAll();
+        return this.repository.findAll();
     }
 
     /**
      * Recherche une recette par son identifiant.
      *
-     * @param id identifiant de la recette
-     * @return la recette trouvée
-     * @throws RuntimeException si la recette n'existe pas
+     * @param id Identifiant de la recette.
+     * @return La recette trouvée.
+     * @throws RuntimeException Si la recette n'existe pas.
      */
+    // @checkstyle BracketsStructureCheck (5 lines)
     public Recette findById(final Long id) {
-        return repository
-            .findById(id)
-            .orElseThrow(() -> new RuntimeException("Recette non trouvée"));
+        return this.repository.findById(id).orElseThrow(() ->
+            new RuntimeException("Recette non trouvée")
+        );
     }
 
     /**
      * Sauvegarde ou met à jour une recette.
      *
-     * @param recette la recette à sauvegarder
-     * @return la recette sauvegardée
+     * @param recette La recette à sauvegarder.
+     * @return La recette sauvegardée.
      */
     public Recette save(final Recette recette) {
-        return repository.save(recette);
+        return this.repository.save(recette);
     }
 
     /**
      * Supprime une recette par son identifiant.
      *
-     * @param id identifiant de la recette à supprimer
+     * @param id Identifiant de la recette à supprimer.
      */
     public void delete(final Long id) {
-        repository.deleteById(id);
+        this.repository.deleteById(id);
     }
 }
