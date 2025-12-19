@@ -28,3 +28,5 @@ sinon : http://localhost:8080/api/recettes
 utiliser prettier :
 npx prettier --check .
 npx prettier --write .
+
+pour check qulice : mvn clean qulice:check
