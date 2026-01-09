@@ -9,6 +9,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import org.jmolecules.ddd.annotation.AggregateRoot;
+import org.jmolecules.ddd.annotation.Identity;
 
 /**
  * Représente un ingrédient composant une recette.
@@ -16,6 +18,7 @@ import jakarta.persistence.ManyToOne;
  */
 @Entity
 @SuppressWarnings("PMD.DataClass")
+@AggregateRoot
 public final class Ingredient {
 
     /**
@@ -23,6 +26,7 @@ public final class Ingredient {
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Identity
     private Long id;
 
     /**

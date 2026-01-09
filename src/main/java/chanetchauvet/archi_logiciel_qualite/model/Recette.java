@@ -10,6 +10,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import java.util.List;
+import org.jmolecules.ddd.annotation.AggregateRoot;
+import org.jmolecules.ddd.annotation.Identity;
 
 /**
  * Représente une recette de cuisine.
@@ -17,6 +19,7 @@ import java.util.List;
  */
 @Entity
 @SuppressWarnings("PMD.DataClass")
+@AggregateRoot
 public final class Recette {
 
     /**
@@ -24,6 +27,7 @@ public final class Recette {
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Identity
     private Long id;
 
     /**
