@@ -5,7 +5,13 @@ package chanetchauvet.archi_logiciel_qualite.controller.command;
 
 import chanetchauvet.archi_logiciel_qualite.model.Ingredient;
 import chanetchauvet.archi_logiciel_qualite.service.command.IngredientCommandService;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * Contrôleur pour les commandes (CQRS) sur les ingrédients.
@@ -15,12 +21,16 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/ingredients")
 public final class IngredientCommandController {
 
-    private final IngredientCommandService commandService;
+    /** Service CQRS pour gérer les opérations sur les ingrédients. */
+    private final IngredientCommandService service;
 
-    public IngredientCommandController(
-        final IngredientCommandService commandService
-    ) {
-        this.commandService = commandService;
+    /**
+     * Constructeur avec injection de dépendance.
+     *
+     * @param service Le service command pour les ingrédients.
+     */
+    public IngredientCommandController(final IngredientCommandService service) {
+        this.service = service;
     }
 
     /**
@@ -30,7 +40,7 @@ public final class IngredientCommandController {
      */
     @PostMapping
     public Ingredient create(@RequestBody final Ingredient ingredient) {
-        return this.commandService.save(ingredient);
+        return this.service.save(ingredient);
     }
 
     /**
@@ -45,7 +55,7 @@ public final class IngredientCommandController {
         @RequestBody final Ingredient ingredient
     ) {
         ingredient.setId(id);
-        return this.commandService.save(ingredient);
+        return this.service.save(ingredient);
     }
 
     /**
@@ -54,6 +64,6 @@ public final class IngredientCommandController {
      */
     @DeleteMapping("/{id}")
     public void delete(@PathVariable final Long id) {
-        this.commandService.delete(id);
+        this.service.delete(id);
     }
 }

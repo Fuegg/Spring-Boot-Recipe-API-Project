@@ -43,9 +43,10 @@ public final class RecetteQueryService {
     /**
      * Recherche une recette par son identifiant.
      *
-     * @param id Identifiant de la recette.
-     * @return La recette trouvée.
-     * @throws RuntimeException Si la recette n'existe pas.
+     * @param id L'identifiant de la recette.
+     * @return La recette correspondante si elle existe.
+     * @throws RuntimeException si aucune recette n'est trouvée avec cet identifiant.
+     * @checkstyle BracketsStructureCheck (5 lines)
      */
     public Recette findById(final Long id) {
         return this.repository.findById(id).orElseThrow(() ->

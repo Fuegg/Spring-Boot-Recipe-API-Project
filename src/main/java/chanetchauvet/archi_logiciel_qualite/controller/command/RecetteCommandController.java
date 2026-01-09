@@ -24,16 +24,14 @@ public final class RecetteCommandController {
     /**
      * Service de gestion des recettes.
      */
-    private final RecetteCommandService commandService;
+    private final RecetteCommandService service;
 
     /**
      * Constructeur avec injection de dépendance.
-     * @param commandService Le service des recettes.
+     * @param service Le service des recettes.
      */
-    public RecetteCommandController(
-        final RecetteCommandService commandService
-    ) {
-        this.commandService = commandService;
+    public RecetteCommandController(final RecetteCommandService service) {
+        this.service = service;
     }
 
     /**
@@ -43,7 +41,7 @@ public final class RecetteCommandController {
      */
     @PostMapping
     public Recette create(@RequestBody final Recette recette) {
-        return this.commandService.save(recette);
+        return this.service.save(recette);
     }
 
     /**
@@ -58,7 +56,7 @@ public final class RecetteCommandController {
         @RequestBody final Recette recette
     ) {
         recette.setId(id);
-        return this.commandService.save(recette);
+        return this.service.save(recette);
     }
 
     /**
@@ -67,6 +65,6 @@ public final class RecetteCommandController {
      */
     @DeleteMapping("/{id}")
     public void delete(@PathVariable final Long id) {
-        this.commandService.delete(id);
+        this.service.delete(id);
     }
 }

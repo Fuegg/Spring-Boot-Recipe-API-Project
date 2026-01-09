@@ -46,6 +46,7 @@ public final class IngredientQueryService {
      * @param id Identifiant de l'ingrédient.
      * @return L'ingrédient trouvé.
      * @throws RuntimeException Si l'ingrédient n'existe pas.
+     * @checkstyle BracketsStructureCheck (5 lines)
      */
     public Ingredient findById(final Long id) {
         return this.repository.findById(id).orElseThrow(() ->

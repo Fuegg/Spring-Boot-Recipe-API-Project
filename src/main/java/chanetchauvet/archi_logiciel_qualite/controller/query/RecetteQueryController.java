@@ -22,14 +22,14 @@ public final class RecetteQueryController {
     /**
      * Service de gestion des recettes.
      */
-    private final RecetteQueryService queryService;
+    private final RecetteQueryService service;
 
     /**
      * Constructeur avec injection de dépendance.
-     * @param queryService Le service des recettes.
+     * @param service Le service des recettes.
      */
-    public RecetteQueryController(final RecetteQueryService queryService) {
-        this.queryService = queryService;
+    public RecetteQueryController(final RecetteQueryService service) {
+        this.service = service;
     }
 
     /**
@@ -38,7 +38,7 @@ public final class RecetteQueryController {
      */
     @GetMapping
     public List<Recette> getAll() {
-        return this.queryService.findAll();
+        return this.service.findAll();
     }
 
     /**
@@ -48,6 +48,6 @@ public final class RecetteQueryController {
      */
     @GetMapping("/{id}")
     public Recette getById(@PathVariable final Long id) {
-        return this.queryService.findById(id);
+        return this.service.findById(id);
     }
 }

@@ -22,16 +22,14 @@ public final class IngredientQueryController {
     /**
      * Service de gestion des ingrédients.
      */
-    private final IngredientQueryService queryService;
+    private final IngredientQueryService service;
 
     /**
      * Constructeur avec injection de dépendance.
      * @param service Le service des ingrédients.
      */
-    public IngredientQueryController(
-        final IngredientQueryService queryService
-    ) {
-        this.queryService = queryService;
+    public IngredientQueryController(final IngredientQueryService service) {
+        this.service = service;
     }
 
     /**
@@ -40,7 +38,7 @@ public final class IngredientQueryController {
      */
     @GetMapping
     public List<Ingredient> getAll() {
-        return this.queryService.findAll();
+        return this.service.findAll();
     }
 
     /**
@@ -50,6 +48,6 @@ public final class IngredientQueryController {
      */
     @GetMapping("/{id}")
     public Ingredient getById(@PathVariable final Long id) {
-        return this.queryService.findById(id);
+        return this.service.findById(id);
     }
 }
