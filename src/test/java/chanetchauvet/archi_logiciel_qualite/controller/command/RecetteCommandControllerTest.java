@@ -40,11 +40,9 @@ final class RecetteCommandControllerTest {
     void shouldCreateRecette() throws Exception {
         final Recette tarte = new Recette("Tarte");
         tarte.setId(1L);
-
         Mockito.when(this.service.save(Mockito.any(Recette.class))).thenReturn(
             tarte
         );
-
         this.mvc.perform(
                 MockMvcRequestBuilders.post("/api/recettes")
                     .contentType("application/json")
@@ -61,11 +59,9 @@ final class RecetteCommandControllerTest {
     void shouldUpdateRecette() throws Exception {
         final Recette pizza = new Recette("Pizza");
         pizza.setId(2L);
-
         Mockito.when(this.service.save(Mockito.any(Recette.class))).thenReturn(
             pizza
         );
-
         this.mvc.perform(
                 MockMvcRequestBuilders.put("/api/recettes/2")
                     .contentType("application/json")

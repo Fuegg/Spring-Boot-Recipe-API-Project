@@ -35,9 +35,7 @@ final class RecetteQueryControllerTest {
     void shouldGetAllRecettes() throws Exception {
         final Recette tarte = new Recette("Tarte");
         final Recette pizza = new Recette("Pizza");
-
         Mockito.when(this.service.findAll()).thenReturn(List.of(tarte, pizza));
-
         this.mvc.perform(MockMvcRequestBuilders.get("/api/recettes"))
             .andExpect(MockMvcResultMatchers.status().isOk())
             .andExpect(
@@ -52,9 +50,7 @@ final class RecetteQueryControllerTest {
     void shouldGetRecetteById() throws Exception {
         final Recette tarte = new Recette("Tarte");
         tarte.setId(1L);
-
         Mockito.when(this.service.findById(1L)).thenReturn(tarte);
-
         this.mvc.perform(MockMvcRequestBuilders.get("/api/recettes/1"))
             .andExpect(MockMvcResultMatchers.status().isOk())
             .andExpect(MockMvcResultMatchers.jsonPath("$.id").value(1))

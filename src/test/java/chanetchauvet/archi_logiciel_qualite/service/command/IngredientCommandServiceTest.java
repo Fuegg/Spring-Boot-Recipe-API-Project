@@ -33,9 +33,7 @@ final class IngredientCommandServiceTest {
     void shouldSaveIngredient() {
         final Ingredient sucre = new Ingredient("Sucre", "100g");
         Mockito.when(this.repository.save(sucre)).thenReturn(sucre);
-
         final Ingredient saved = this.service.save(sucre);
-
         Assertions.assertEquals(
             "Sucre",
             saved.getNom(),
@@ -46,17 +44,14 @@ final class IngredientCommandServiceTest {
             saved.getQuantite(),
             "La quantité doit correspondre"
         );
-
         Mockito.verify(this.repository).save(sucre);
     }
 
     @Test
     void shouldDeleteIngredient() {
         final Long id = 1L;
-
         // Appel de la méthode à tester
         this.service.delete(id);
-
         // Vérifie que le repository a bien été appelé
         Mockito.verify(this.repository).deleteById(id);
     }

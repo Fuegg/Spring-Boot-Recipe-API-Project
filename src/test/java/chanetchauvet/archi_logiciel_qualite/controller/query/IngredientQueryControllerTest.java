@@ -48,9 +48,7 @@ final class IngredientQueryControllerTest {
     void shouldGetAllIngredients() throws Exception {
         final Ingredient sucre = new Ingredient("Sucre", "100g");
         final Ingredient farine = new Ingredient("Farine", "200g");
-
         Mockito.when(this.service.findAll()).thenReturn(List.of(sucre, farine));
-
         this.mvc.perform(
                 get("/api/ingredients").contentType(MediaType.APPLICATION_JSON)
             )
@@ -63,9 +61,7 @@ final class IngredientQueryControllerTest {
     void shouldGetIngredientById() throws Exception {
         final Ingredient sucre = new Ingredient("Sucre", "100g");
         sucre.setId(1L);
-
         Mockito.when(this.service.findById(1L)).thenReturn(sucre);
-
         this.mvc.perform(
                 get("/api/ingredients/1").contentType(
                     MediaType.APPLICATION_JSON
