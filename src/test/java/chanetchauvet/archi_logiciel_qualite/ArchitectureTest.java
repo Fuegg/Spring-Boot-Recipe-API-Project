@@ -27,12 +27,18 @@ final class ArchitectureTest {
     @ArchTest
     static final ArchRule RESPECT_LAYERS = Architectures.layeredArchitecture()
         .consideringOnlyDependenciesInLayers()
-        .layer("Controller").definedBy("..controller..")
-        .layer("Service").definedBy("..service..")
-        .layer("Repository").definedBy("..repository..")
-        .whereLayer("Controller").mayNotBeAccessedByAnyLayer()
-        .whereLayer("Service").mayOnlyBeAccessedByLayers("Controller")
-        .whereLayer("Repository").mayOnlyBeAccessedByLayers("Service");
+        .layer("Controller")
+        .definedBy("..controller..")
+        .layer("Service")
+        .definedBy("..service..")
+        .layer("Repository")
+        .definedBy("..repository..")
+        .whereLayer("Controller")
+        .mayNotBeAccessedByAnyLayer()
+        .whereLayer("Service")
+        .mayOnlyBeAccessedByLayers("Controller")
+        .whereLayer("Repository")
+        .mayOnlyBeAccessedByLayers("Service");
 
     /**
      * Vérifie que les classes de service ont un nom se terminant par 'Service'.
@@ -40,12 +46,16 @@ final class ArchitectureTest {
      */
     @ArchTest
     static final ArchRule SERVICE_NAMING = ArchRuleDefinition.classes()
-        .that().resideInAPackage("..service..")
+        .that()
+        .resideInAPackage("..service..")
         // Ignore les tests unitaires
-        .and().haveSimpleNameNotEndingWith("Test")
+        .and()
+        .haveSimpleNameNotEndingWith("Test")
         // Ignore les métadonnées de package
-        .and().haveSimpleNameNotEndingWith("package-info")
-        .should().haveSimpleNameEndingWith("Service");
+        .and()
+        .haveSimpleNameNotEndingWith("package-info")
+        .should()
+        .haveSimpleNameEndingWith("Service");
 
     /**
      * Vérifie que les classes de repository ont un nom se terminant par 'Repository'.
@@ -53,10 +63,13 @@ final class ArchitectureTest {
      */
     @ArchTest
     static final ArchRule REPO_NAMING = ArchRuleDefinition.classes()
-        .that().resideInAPackage("..repository..")
+        .that()
+        .resideInAPackage("..repository..")
         // Ignore les métadonnées de package
-        .and().haveSimpleNameNotEndingWith("package-info")
-        .should().haveSimpleNameEndingWith("Repository");
+        .and()
+        .haveSimpleNameNotEndingWith("package-info")
+        .should()
+        .haveSimpleNameEndingWith("Repository");
 
     /**
      * Vérifie qu'il n'y a pas de cycles de dépendances entre les packages.
@@ -64,7 +77,8 @@ final class ArchitectureTest {
     @ArchTest
     static final ArchRule NO_CYCLES = SlicesRuleDefinition.slices()
         .matching("chanetchauvet.archi_logiciel_qualite.(*)..")
-        .should().beFreeOfCycles();
+        .should()
+        .beFreeOfCycles();
 
     /**
      * Constructeur privé pour empêcher l'instanciation (classe utilitaire pour les tests).
