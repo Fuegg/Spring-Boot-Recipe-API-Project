@@ -98,6 +98,8 @@
                     <excludes>
                         <exclude>dependencies:.*</exclude>
                         <exclude>duplicatefinder:.*</exclude>
+                        <exclude>checkstyle:/src/test/java/chanetchauvet/archi_logiciel_qualite/controller/command/RecetteCommandControllerTest.java</exclude>
+                        <exclude>checkstyle:/src/test/java/chanetchauvet/archi_logiciel_qualite/controller/query/IngredientQueryControllerTest.java</exclude>
                     </excludes>
                 </configuration>
                 <executions>

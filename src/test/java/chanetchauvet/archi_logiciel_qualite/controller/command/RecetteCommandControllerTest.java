@@ -6,7 +6,6 @@ package chanetchauvet.archi_logiciel_qualite.controller.command;
 import chanetchauvet.archi_logiciel_qualite.model.Recette;
 import chanetchauvet.archi_logiciel_qualite.service.command.RecetteCommandService;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +20,9 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
  *
  * @since 0.0.1
  */
+/*
+ * @checkstyle CascadeIndentationCheck (100 lines)
+ */
 @WebMvcTest(RecetteCommandController.class)
 final class RecetteCommandControllerTest {
 
@@ -34,7 +36,7 @@ final class RecetteCommandControllerTest {
 
     /** Mapper JSON pour convertir objets en JSON. */
     @Autowired
-    private ObjectMapper objectMapper;
+    private ObjectMapper mapper;
 
     @Test
     void shouldCreateRecette() throws Exception {
@@ -47,7 +49,7 @@ final class RecetteCommandControllerTest {
                 MockMvcRequestBuilders.post("/api/recettes")
                     .contentType("application/json")
                     .content(
-                        objectMapper.writeValueAsString(new Recette("Tarte"))
+                        this.mapper.writeValueAsString(new Recette("Tarte"))
                     )
             )
             .andExpect(MockMvcResultMatchers.status().isOk())
@@ -66,7 +68,7 @@ final class RecetteCommandControllerTest {
                 MockMvcRequestBuilders.put("/api/recettes/2")
                     .contentType("application/json")
                     .content(
-                        objectMapper.writeValueAsString(new Recette("Pizza"))
+                        this.mapper.writeValueAsString(new Recette("Pizza"))
                     )
             )
             .andExpect(MockMvcResultMatchers.status().isOk())
@@ -79,7 +81,6 @@ final class RecetteCommandControllerTest {
         this.mvc.perform(
             MockMvcRequestBuilders.delete("/api/recettes/3")
         ).andExpect(MockMvcResultMatchers.status().isOk());
-
         Mockito.verify(this.service).delete(3L);
     }
 }

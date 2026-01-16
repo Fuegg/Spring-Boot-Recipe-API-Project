@@ -32,11 +32,8 @@ final class RecetteQueryServiceTest {
     void shouldFindAllRecettes() {
         final Recette tarte = new Recette("Tarte");
         final Recette pizza = new Recette("Pizza");
-
         Mockito.when(this.repo.findAll()).thenReturn(List.of(tarte, pizza));
-
         final List<Recette> recettes = this.service.findAll();
-
         Assertions.assertEquals(
             2,
             recettes.size(),
@@ -58,11 +55,8 @@ final class RecetteQueryServiceTest {
     void shouldFindRecetteById() {
         final Recette tarte = new Recette("Tarte");
         tarte.setId(1L);
-
         Mockito.when(this.repo.findById(1L)).thenReturn(Optional.of(tarte));
-
         final Recette found = this.service.findById(1L);
-
         Assertions.assertEquals(1L, found.getId(), "ID incorrect");
         Assertions.assertEquals("Tarte", found.getNom(), "Nom incorrect");
     }
@@ -70,12 +64,10 @@ final class RecetteQueryServiceTest {
     @Test
     void shouldThrowIfRecetteNotFound() {
         Mockito.when(this.repo.findById(2L)).thenReturn(Optional.empty());
-
         final RuntimeException exception = Assertions.assertThrows(
             RuntimeException.class,
             () -> this.service.findById(2L)
         );
-
         Assertions.assertEquals("Recette non trouvée", exception.getMessage());
     }
 }

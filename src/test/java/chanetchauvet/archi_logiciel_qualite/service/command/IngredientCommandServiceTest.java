@@ -50,9 +50,7 @@ final class IngredientCommandServiceTest {
     @Test
     void shouldDeleteIngredient() {
         final Long id = 1L;
-        // Appel de la méthode à tester
         this.service.delete(id);
-        // Vérifie que le repository a bien été appelé
         Mockito.verify(this.repository).deleteById(id);
     }
 }

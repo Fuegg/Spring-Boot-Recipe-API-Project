@@ -31,4 +31,4 @@ npx prettier --write .
 
 pour check qulice : mvn clean qulice:check
 
-vendredi 16 : merge feature 12 dans dev
+./task verify pour check une pipeline entière
