@@ -1,13 +1,11 @@
 /*
  * Bloc licence
  */
-package chanetchauvet.archi_logiciel_qualite.controller;
+package chanetchauvet.archi_logiciel_qualite.controller.command;
 
 import chanetchauvet.archi_logiciel_qualite.model.Ingredient;
-import chanetchauvet.archi_logiciel_qualite.service.IngredientService;
-import java.util.List;
+import chanetchauvet.archi_logiciel_qualite.service.command.IngredientCommandService;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -16,43 +14,23 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Contrôleur pour la gestion des ingrédients.
+ * Contrôleur pour les commandes (CQRS) sur les ingrédients.
  * @since 0.0.1
  */
 @RestController
 @RequestMapping("/api/ingredients")
-public final class IngredientController {
+public final class IngredientCommandController {
 
-    /**
-     * Service de gestion des ingrédients.
-     */
-    private final IngredientService service;
+    /** Service CQRS pour gérer les opérations sur les ingrédients. */
+    private final IngredientCommandService service;
 
     /**
      * Constructeur avec injection de dépendance.
-     * @param service Le service des ingrédients.
+     *
+     * @param service Le service command pour les ingrédients.
      */
-    public IngredientController(final IngredientService service) {
+    public IngredientCommandController(final IngredientCommandService service) {
         this.service = service;
-    }
-
-    /**
-     * Récupère la liste de tous les ingrédients.
-     * @return Une liste d'ingrédients.
-     */
-    @GetMapping
-    public List<Ingredient> getAll() {
-        return this.service.findAll();
-    }
-
-    /**
-     * Récupère un ingrédient par son identifiant.
-     * @param id L'identifiant de l'ingrédient.
-     * @return L'ingrédient correspondant.
-     */
-    @GetMapping("/{id}")
-    public Ingredient getById(@PathVariable final Long id) {
-        return this.service.findById(id);
     }
 
     /**
