@@ -29,6 +29,8 @@ utiliser prettier :
 npx prettier --check .
 npx prettier --write .
 
+RAJOUTER QULICE DANS LES HOOKS DE PRECOMMIT
+
 pour check qulice : mvn clean qulice:check
 
 ./task verify pour check une pipeline entière

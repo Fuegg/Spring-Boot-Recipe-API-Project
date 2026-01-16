@@ -84,4 +84,13 @@ public class RecetteSteps {
             MockMvcResultMatchers.jsonPath("$.nom").value(nom)
         );
     }
+
+    /**
+     * Vérifie le statut HTTP 400 Bad Request.
+     * @throws Exception Si échec assertion.
+     */
+    @Then("la réponse doit être une erreur client")
+    public void laReponseEstErreurClient() throws Exception {
+        this.result.andExpect(MockMvcResultMatchers.status().isBadRequest());
+    }
 }
