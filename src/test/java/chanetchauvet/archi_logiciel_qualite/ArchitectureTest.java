@@ -13,7 +13,7 @@ import com.tngtech.archunit.library.dependencies.SlicesRuleDefinition;
 
 /**
  * Tests d'architecture avec ArchUnit.
- * Vérifie le respect des couches et des conventions de nommage.
+ * Adapté pour l'architecture CQRS.
  * @since 0.0.1
  */
 @AnalyzeClasses(packages = "chanetchauvet.archi_logiciel_qualite")
@@ -21,53 +21,83 @@ import com.tngtech.archunit.library.dependencies.SlicesRuleDefinition;
 final class ArchitectureTest {
 
     /**
-     * Vérifie que l'architecture respecte les couches standard.
-     * Controller -> Service -> Repository.
+     * Vérifie le respect des couches CQRS.
+     * CommandController -> CommandService -> Repository
+     * QueryController -> QueryService -> Repository
      */
     @ArchTest
-    static final ArchRule RESPECT_LAYERS = Architectures.layeredArchitecture()
+    static final ArchRule CQRS_LAYERS = Architectures.layeredArchitecture()
         .consideringOnlyDependenciesInLayers()
-        .layer("Controller").definedBy("..controller..")
-        .layer("Service").definedBy("..service..")
-        .layer("Repository").definedBy("..repository..")
-        .whereLayer("Controller").mayNotBeAccessedByAnyLayer()
-        .whereLayer("Service").mayOnlyBeAccessedByLayers("Controller")
-        .whereLayer("Repository").mayOnlyBeAccessedByLayers("Service");
+        // Définition des couches Command
+        .layer("CommandController")
+        .definedBy("..controller.command..")
+        .layer("CommandService")
+        .definedBy("..service.command..")
+        // Définition des couches Query
+        .layer("QueryController")
+        .definedBy("..controller.query..")
+        .layer("QueryService")
+        .definedBy("..service.query..")
+        // Couche Repository (commune dans ton tree actuel)
+        .layer("Repository")
+        .definedBy("..repository..")
+        // Règles de dépendance
+        .whereLayer("CommandController")
+        .mayNotBeAccessedByAnyLayer()
+        .whereLayer("QueryController")
+        .mayNotBeAccessedByAnyLayer()
+        .whereLayer("CommandService")
+        .mayOnlyBeAccessedByLayers("CommandController")
+        .whereLayer("QueryService")
+        .mayOnlyBeAccessedByLayers("QueryController")
+        .whereLayer("Repository")
+        .mayOnlyBeAccessedByLayers("CommandService", "QueryService");
 
     /**
-     * Vérifie que les classes de service ont un nom se terminant par 'Service'.
-     * Exclut les fichiers package-info et les classes de test.
+     * Vérifie le nommage des composants Command.
+     * Doivent se terminer par 'CommandController' ou 'CommandService'.
      */
     @ArchTest
-    static final ArchRule SERVICE_NAMING = ArchRuleDefinition.classes()
-        .that().resideInAPackage("..service..")
-        // Ignore les tests unitaires
-        .and().haveSimpleNameNotEndingWith("Test")
-        // Ignore les métadonnées de package
-        .and().haveSimpleNameNotEndingWith("package-info")
-        .should().haveSimpleNameEndingWith("Service");
+    static final ArchRule COMMAND_NAMING = ArchRuleDefinition.classes()
+        .that()
+        .resideInAPackage("..command..")
+        .and()
+        .haveSimpleNameNotEndingWith("package-info")
+        .and()
+        .haveSimpleNameNotEndingWith("Test")
+        .should()
+        .haveSimpleNameEndingWith("CommandController")
+        .orShould()
+        .haveSimpleNameEndingWith("CommandService");
 
     /**
-     * Vérifie que les classes de repository ont un nom se terminant par 'Repository'.
-     * Exclut les fichiers package-info.
+     * Vérifie le nommage des composants Query.
+     * Doivent se terminer par 'QueryController' ou 'QueryService'.
      */
     @ArchTest
-    static final ArchRule REPO_NAMING = ArchRuleDefinition.classes()
-        .that().resideInAPackage("..repository..")
-        // Ignore les métadonnées de package
-        .and().haveSimpleNameNotEndingWith("package-info")
-        .should().haveSimpleNameEndingWith("Repository");
+    static final ArchRule QUERY_NAMING = ArchRuleDefinition.classes()
+        .that()
+        .resideInAPackage("..query..")
+        .and()
+        .haveSimpleNameNotEndingWith("package-info")
+        .and()
+        .haveSimpleNameNotEndingWith("Test")
+        .should()
+        .haveSimpleNameEndingWith("QueryController")
+        .orShould()
+        .haveSimpleNameEndingWith("QueryService");
 
     /**
-     * Vérifie qu'il n'y a pas de cycles de dépendances entre les packages.
+     * Vérifie qu'il n'y a pas de cycles.
      */
     @ArchTest
     static final ArchRule NO_CYCLES = SlicesRuleDefinition.slices()
         .matching("chanetchauvet.archi_logiciel_qualite.(*)..")
-        .should().beFreeOfCycles();
+        .should()
+        .beFreeOfCycles();
 
     /**
-     * Constructeur privé pour empêcher l'instanciation (classe utilitaire pour les tests).
+     * Constructeur privé.
      */
     private ArchitectureTest() {
         // Constructeur vide intentionnel
