@@ -5,6 +5,7 @@ package chanetchauvet.archi_logiciel_qualite.service.command;
 
 import chanetchauvet.archi_logiciel_qualite.model.Recette;
 import chanetchauvet.archi_logiciel_qualite.repository.RecetteRepository;
+import chanetchauvet.archi_logiciel_qualite.service.kafka.KafkaProducerService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -21,9 +22,15 @@ final class RecetteCommandServiceTest {
         RecetteRepository.class
     );
 
+    /** Producteur Kafka mocké. */
+    private final KafkaProducerService producer = Mockito.mock(
+        KafkaProducerService.class
+    );
+
     /** Service à tester. */
     private final RecetteCommandService service = new RecetteCommandService(
-        this.repo
+        this.repo,
+        this.producer
     );
 
     @Test
@@ -35,6 +42,10 @@ final class RecetteCommandServiceTest {
             "Tarte",
             saved.getNom(),
             "Le nom de la recette est incorrect"
+        );
+        Mockito.verify(this.producer).sendMessage(
+            Mockito.eq("recette-topic"),
+            Mockito.contains("Tarte")
         );
     }
 

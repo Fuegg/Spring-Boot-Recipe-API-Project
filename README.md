@@ -3,7 +3,7 @@
 mvn clean install pour les bonnes dépendances
 h2database pour avoir une base de données en mémoire directement, c'est + pratique
 
-pour voir les recettes avec swagger : http://localhost:8080/swagger-ui/index.html
+pour voir les recettes avec swagger : http://localhost:8081/swagger-ui/index.html
 Exemple du json pour ajouter une recette :
 {
 "id": 0,
@@ -23,7 +23,7 @@ Exemple du json pour ajouter une recette :
 ]
 }
 
-sinon : http://localhost:8080/api/recettes
+sinon : http://localhost:8081/api/recettes
 
 utiliser prettier :
 npx prettier --check .

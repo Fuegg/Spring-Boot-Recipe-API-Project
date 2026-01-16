@@ -13,6 +13,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.kafka.test.context.EmbeddedKafka;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -26,6 +28,12 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 @CucumberContextConfiguration
 @SpringBootTest
 @AutoConfigureMockMvc
+@DirtiesContext
+@EmbeddedKafka(
+    partitions = 1,
+    topics = "recette-topic",
+    bootstrapServersProperty = "spring.kafka.bootstrap-servers"
+)
 public class RecetteSteps {
 
     /** Client HTTP simulé. */
@@ -74,6 +82,15 @@ public class RecetteSteps {
     }
 
     /**
+     * Vérifie le statut HTTP 400 Bad Request.
+     * @throws Exception Si échec assertion.
+     */
+    @Then("la réponse doit être une erreur client")
+    public void laReponseEstErreurClient() throws Exception {
+        this.result.andExpect(MockMvcResultMatchers.status().isBadRequest());
+    }
+
+    /**
      * Vérifie le contenu JSON de la réponse.
      * @param nom Le nom attendu.
      * @throws Exception Si échec assertion.
@@ -83,14 +100,5 @@ public class RecetteSteps {
         this.result.andExpect(
             MockMvcResultMatchers.jsonPath("$.nom").value(nom)
         );
-    }
-
-    /**
-     * Vérifie le statut HTTP 400 Bad Request.
-     * @throws Exception Si échec assertion.
-     */
-    @Then("la réponse doit être une erreur client")
-    public void laReponseEstErreurClient() throws Exception {
-        this.result.andExpect(MockMvcResultMatchers.status().isBadRequest());
     }
 }
