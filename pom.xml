@@ -81,7 +81,6 @@
             <scope>test</scope>
         </dependency>
 
-<<<<<<< pom.xml
         <!-- Cucumber -->
         <dependency>
             <groupId>io.cucumber</groupId>
