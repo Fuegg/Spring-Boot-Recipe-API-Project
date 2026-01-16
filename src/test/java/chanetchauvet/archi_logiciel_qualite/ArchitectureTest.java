@@ -41,8 +41,10 @@ final class ArchitectureTest {
     @ArchTest
     static final ArchRule SERVICE_NAMING = ArchRuleDefinition.classes()
         .that().resideInAPackage("..service..")
-        .and().haveSimpleNameNotEndingWith("Test") // Ignore les tests unitaires
-        .and().haveSimpleNameNotEndingWith("package-info") // Ignore les métadonnées de package
+        // Ignore les tests unitaires
+        .and().haveSimpleNameNotEndingWith("Test")
+        // Ignore les métadonnées de package
+        .and().haveSimpleNameNotEndingWith("package-info")
         .should().haveSimpleNameEndingWith("Service");
 
     /**
@@ -52,7 +54,8 @@ final class ArchitectureTest {
     @ArchTest
     static final ArchRule REPO_NAMING = ArchRuleDefinition.classes()
         .that().resideInAPackage("..repository..")
-        .and().haveSimpleNameNotEndingWith("package-info") // Ignore les métadonnées de package
+        // Ignore les métadonnées de package
+        .and().haveSimpleNameNotEndingWith("package-info")
         .should().haveSimpleNameEndingWith("Repository");
 
     /**
