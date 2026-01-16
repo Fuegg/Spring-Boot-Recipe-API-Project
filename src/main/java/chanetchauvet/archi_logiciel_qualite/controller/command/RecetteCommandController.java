@@ -5,6 +5,7 @@ package chanetchauvet.archi_logiciel_qualite.controller.command;
 
 import chanetchauvet.archi_logiciel_qualite.model.Recette;
 import chanetchauvet.archi_logiciel_qualite.service.command.RecetteCommandService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -40,7 +41,7 @@ public final class RecetteCommandController {
      * @return La recette créée.
      */
     @PostMapping
-    public Recette create(@RequestBody final Recette recette) {
+    public Recette create(@RequestBody @Valid final Recette recette) {
         return this.service.save(recette);
     }
 
@@ -53,7 +54,7 @@ public final class RecetteCommandController {
     @PutMapping("/{id}")
     public Recette update(
         @PathVariable final Long id,
-        @RequestBody final Recette recette
+        @RequestBody @Valid final Recette recette
     ) {
         recette.setId(id);
         return this.service.save(recette);

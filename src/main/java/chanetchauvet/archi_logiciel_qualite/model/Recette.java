@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
@@ -33,6 +34,7 @@ public final class Recette {
     /**
      * Nom de la recette.
      */
+    @NotBlank(message = "Le nom de la recette ne peut pas être vide")
     private String nom;
 
     /**
