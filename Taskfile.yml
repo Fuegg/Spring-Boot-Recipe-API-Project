@@ -1,0 +1,45 @@
+version: '3'
+
+tasks:
+    default:
+        desc: Affiche la liste des tâches disponibles
+        cmds:
+            - task --list
+
+    build:
+        desc: Nettoie et compile le projet (sans les tests pour aller vite)
+        cmds:
+            - ./mvnw clean package -DskipTests
+
+    test:
+        desc: Lance l'ensemble des tests unitaires
+        cmds:
+            - ./mvnw test
+
+    run:
+        desc: Démarre l'application Spring Boot en local
+        cmds:
+            - ./mvnw spring-boot:run
+
+    lint:
+        desc: Vérifie la qualité du code avec Qulice (règles strictes)
+        cmds:
+            - ./mvnw qulice:check
+
+    format:
+        desc: Formate tout le projet avec Prettier (nécessite Node.js)
+        cmds:
+            - npx prettier --write .
+
+    verify:
+        desc: Pipeline complet local (Format -> Lint -> Test -> Build)
+        cmds:
+            - task: format
+            - task: lint
+            - task: test
+            - task: build
+
+    doc:
+        desc: Génère la Javadoc
+        cmds:
+            - ./mvnw javadoc:javadoc
