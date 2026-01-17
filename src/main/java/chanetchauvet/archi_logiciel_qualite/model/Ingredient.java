@@ -58,14 +58,37 @@ public final class Ingredient {
     }
 
     // --- GETTERS ET SETTERS ---
-    public Long getId() { return this.id; }
-    public void setId(final Long identifier) { this.id = identifier; }
-    public String getNom() { return this.nom; }
-    public void setNom(final String name) { this.nom = name; }
-    public String getQuantite() { return this.quantite; }
-    public void setQuantite(final String amount) { this.quantite = amount; }
-    public Recette getRecette() { return this.recette; }
-    public void setRecette(final Recette recipe) { this.recette = recipe; }
+    public Long getId() {
+        return this.id;
+    }
+
+    public void setId(final Long identifier) {
+        this.id = identifier;
+    }
+
+    public String getNom() {
+        return this.nom;
+    }
+
+    public void setNom(final String name) {
+        this.nom = name;
+    }
+
+    public String getQuantite() {
+        return this.quantite;
+    }
+
+    public void setQuantite(final String amount) {
+        this.quantite = amount;
+    }
+
+    public Recette getRecette() {
+        return this.recette;
+    }
+
+    public void setRecette(final Recette recipe) {
+        this.recette = recipe;
+    }
 
     // --- CLASSE INTERNE POUR SWAGGER ---
     /**
@@ -74,6 +97,7 @@ public final class Ingredient {
      */
     @Schema(description = "Référence à une recette existante")
     private static class RecetteId {
+
         @Schema(description = "L'identifiant de la recette", example = "1")
         public Long id;
     }

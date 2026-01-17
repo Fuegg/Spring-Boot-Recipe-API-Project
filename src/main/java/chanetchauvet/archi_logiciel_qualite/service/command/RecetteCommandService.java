@@ -100,19 +100,33 @@ public final class RecetteCommandService {
 
     /**
      * Applique une mise à jour partielle (PATCH).
+     *
+     * @param id L'identifiant de la recette.
+     * @param modifications Les modifications à appliquer.
+     * @return La recette mise à jour.
      */
-    public Recette patch(final Long id, final Recette modifications) {
+    public Recette patch(
+        final Long id,
+        final Recette modifications
+    ) {
         return this.repository.findById(id)
-            .map(recetteExistante -> {
-                // On ne modifie que si le champ est fourni (non null)
-                if (modifications.getNom() != null) {
-                    recetteExistante.setNom(modifications.getNom());
+            .map(
+                recetteExistante -> {
+                    if (modifications.getNom() != null) {
+                        recetteExistante.setNom(modifications.getNom());
+                    }
+                    if (modifications.getDescription() != null) {
+                        recetteExistante.setDescription(
+                            modifications.getDescription()
+                        );
+                    }
+                    return this.save(recetteExistante);
                 }
-                if (modifications.getDescription() != null) {
-                    recetteExistante.setDescription(modifications.getDescription());
-                }                
-                return this.save(recetteExistante); 
-            })
-            .orElseThrow(() -> new RuntimeException("Recette non trouvée : " + id));
-    } 
+            )
+            .orElseThrow(
+                () -> new RuntimeException(
+                    String.format("Recette non trouvée : %d", id)
+                )
+            );
+    }
 }
