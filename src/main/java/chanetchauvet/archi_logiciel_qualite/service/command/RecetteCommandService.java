@@ -109,10 +109,14 @@ public final class RecetteCommandService {
                     recetteExistante.setNom(modifications.getNom());
                 }
                 if (modifications.getDescription() != null) {
-                    recetteExistante.setDescription(modifications.getDescription());
-                }                
-                return this.save(recetteExistante); 
+                    recetteExistante.setDescription(
+                        modifications.getDescription()
+                    );
+                }
+                return this.save(recetteExistante);
             })
-            .orElseThrow(() -> new RuntimeException("Recette non trouvée : " + id));
-    } 
+            .orElseThrow(() ->
+                new RuntimeException("Recette non trouvée : " + id)
+            );
+    }
 }
