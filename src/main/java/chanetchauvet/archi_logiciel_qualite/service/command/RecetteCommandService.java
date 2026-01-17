@@ -97,4 +97,22 @@ public final class RecetteCommandService {
     public void delete(final Long id) {
         this.repository.deleteById(id);
     }
+
+    /**
+     * Applique une mise à jour partielle (PATCH).
+     */
+    public Recette patch(final Long id, final Recette modifications) {
+        return this.repository.findById(id)
+            .map(recetteExistante -> {
+                // On ne modifie que si le champ est fourni (non null)
+                if (modifications.getNom() != null) {
+                    recetteExistante.setNom(modifications.getNom());
+                }
+                if (modifications.getDescription() != null) {
+                    recetteExistante.setDescription(modifications.getDescription());
+                }                
+                return this.save(recetteExistante); 
+            })
+            .orElseThrow(() -> new RuntimeException("Recette non trouvée : " + id));
+    } 
 }

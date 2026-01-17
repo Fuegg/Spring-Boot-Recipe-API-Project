@@ -22,7 +22,6 @@ public final class Ingredient {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Identity
-    // MODIF 1 : On cache l'ID pour la création (POST)
     @Schema(
         description = "Identifiant de l'ingrédient",
         example = "10",
@@ -42,15 +41,15 @@ public final class Ingredient {
     @ManyToOne
     @JoinColumn(name = "recette_id")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    // --- C'EST ICI QUE LA MAGIE OPÈRE ---
     @Schema(
         description = "Lien vers la recette parente",
-        type = "object",
-        example = "{\"id\": 1}"
+        implementation = RecetteId.class // On force l'utilisation de la classe simplifiée ci-dessous
     )
     private Recette recette;
 
     public Ingredient() {
-        // Constructeur vide requis par JPA
+        // Constructeur vide
     }
 
     public Ingredient(final String name, final String amount) {
@@ -58,35 +57,24 @@ public final class Ingredient {
         this.quantite = amount;
     }
 
-    public Long getId() {
-        return this.id;
-    }
+    // --- GETTERS ET SETTERS ---
+    public Long getId() { return this.id; }
+    public void setId(final Long identifier) { this.id = identifier; }
+    public String getNom() { return this.nom; }
+    public void setNom(final String name) { this.nom = name; }
+    public String getQuantite() { return this.quantite; }
+    public void setQuantite(final String amount) { this.quantite = amount; }
+    public Recette getRecette() { return this.recette; }
+    public void setRecette(final Recette recipe) { this.recette = recipe; }
 
-    public void setId(final Long identifier) {
-        this.id = identifier;
-    }
-
-    public String getNom() {
-        return this.nom;
-    }
-
-    public void setNom(final String name) {
-        this.nom = name;
-    }
-
-    public String getQuantite() {
-        return this.quantite;
-    }
-
-    public void setQuantite(final String amount) {
-        this.quantite = amount;
-    }
-
-    public Recette getRecette() {
-        return this.recette;
-    }
-
-    public void setRecette(final Recette recipe) {
-        this.recette = recipe;
+    // --- CLASSE INTERNE POUR SWAGGER ---
+    /**
+     * Modèle simplifié utilisé uniquement pour la doc Swagger (POST).
+     * Permet d'afficher {"id": 1} même si Recette.id est en ReadOnly.
+     */
+    @Schema(description = "Référence à une recette existante")
+    private static class RecetteId {
+        @Schema(description = "L'identifiant de la recette", example = "1")
+        public Long id;
     }
 }
