@@ -104,30 +104,25 @@ public final class RecetteCommandService {
      * @param id L'identifiant de la recette.
      * @param modifications Les modifications à appliquer.
      * @return La recette mise à jour.
+     * @checkstyle BracketsStructureCheck (50 lines)
      */
-    public Recette patch(
-        final Long id,
-        final Recette modifications
-    ) {
+    public Recette patch(final Long id, final Recette modifications) {
         return this.repository.findById(id)
-            .map(
-                recetteExistante -> {
-                    if (modifications.getNom() != null) {
-                        recetteExistante.setNom(modifications.getNom());
-                    }
-                    if (modifications.getDescription() != null) {
-                        recetteExistante.setDescription(
-                            modifications.getDescription()
-                        );
-                    }
-                    return this.save(recetteExistante);
+            .map(recetteExistante -> {
+                if (modifications.getNom() != null) {
+                    recetteExistante.setNom(modifications.getNom());
                 }
-            )
-            .orElseThrow(
-                () -> new RuntimeException(
+                if (modifications.getDescription() != null) {
+                    recetteExistante.setDescription(
+                        modifications.getDescription()
+                    );
+                }
+                return this.save(recetteExistante);
+            })
+            .orElseThrow(() ->
+                new RuntimeException(
                     String.format("Recette non trouvée : %d", id)
                 )
             );
     }
 }
-

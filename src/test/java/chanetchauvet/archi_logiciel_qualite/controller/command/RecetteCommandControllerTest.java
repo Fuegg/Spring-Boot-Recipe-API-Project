@@ -62,8 +62,9 @@ final class RecetteCommandControllerTest {
         final Recette pizza = new Recette("Pizza");
         pizza.setId(2L);
 
-        Mockito.when(this.service.patch(Mockito.eq(2L), Mockito.any(Recette.class)))
-            .thenReturn(pizza);
+        Mockito.when(
+            this.service.patch(Mockito.eq(2L), Mockito.any(Recette.class))
+        ).thenReturn(pizza);
 
         this.mvc.perform(
                 MockMvcRequestBuilders.patch("/api/recettes/2")
