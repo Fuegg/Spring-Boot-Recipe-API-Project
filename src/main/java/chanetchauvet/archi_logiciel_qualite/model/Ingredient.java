@@ -3,6 +3,8 @@
  */
 package chanetchauvet.archi_logiciel_qualite.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,31 +14,26 @@ import jakarta.persistence.ManyToOne;
 import org.jmolecules.ddd.annotation.AggregateRoot;
 import org.jmolecules.ddd.annotation.Identity;
 
-/**
- * Représente un ingrédient composant une recette.
- * @since 0.0.1
- */
 @Entity
 @SuppressWarnings("PMD.DataClass")
 @AggregateRoot
 public final class Ingredient {
 
-    /**
-     * Identifiant unique de l'ingrédient.
-     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Identity
+    // MODIF 1 : On cache l'ID pour la création (POST)
+    @Schema(
+        description = "Identifiant de l'ingrédient",
+        example = "10",
+        accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Long id;
 
-    /**
-     * Nom de l'ingrédient.
-     */
+    @Schema(description = "Nom de l'ingrédient", example = "Guanciale")
     private String nom;
 
-    /**
-     * Quantité de l'ingrédient.
-     */
+    @Schema(description = "Quantité nécessaire", example = "150g")
     private String quantite;
 
     /**
@@ -44,85 +41,51 @@ public final class Ingredient {
      */
     @ManyToOne
     @JoinColumn(name = "recette_id")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Schema(
+        description = "Lien vers la recette parente",
+        type = "object",
+        example = "{\"id\": 1}"
+    )
     private Recette recette;
 
-    /**
-     * Constructeur vide requis par JPA.
-     */
     public Ingredient() {
         // Constructeur vide requis par JPA
     }
 
-    /**
-     * Constructeur complet.
-     * @param name Le nom de l'ingrédient.
-     * @param amount La quantité nécessaire.
-     */
     public Ingredient(final String name, final String amount) {
         this.nom = name;
         this.quantite = amount;
     }
 
-    /**
-     * Récupère l'identifiant.
-     * @return L'identifiant.
-     */
     public Long getId() {
         return this.id;
     }
 
-    /**
-     * Modifie l'identifiant.
-     * @param identifier Le nouvel identifiant.
-     */
     public void setId(final Long identifier) {
         this.id = identifier;
     }
 
-    /**
-     * Récupère le nom.
-     * @return Le nom.
-     */
     public String getNom() {
         return this.nom;
     }
 
-    /**
-     * Modifie le nom.
-     * @param name Le nouveau nom.
-     */
     public void setNom(final String name) {
         this.nom = name;
     }
 
-    /**
-     * Récupère la quantité.
-     * @return La quantité.
-     */
     public String getQuantite() {
         return this.quantite;
     }
 
-    /**
-     * Modifie la quantité.
-     * @param amount La nouvelle quantité.
-     */
     public void setQuantite(final String amount) {
         this.quantite = amount;
     }
 
-    /**
-     * Récupère la recette associée.
-     * @return La recette.
-     */
     public Recette getRecette() {
         return this.recette;
     }
 
-    /**
-     * Associe une recette à l'ingrédient.
-     * @param recipe La recette associée.
-     */
     public void setRecette(final Recette recipe) {
         this.recette = recipe;
     }

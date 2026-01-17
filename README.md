@@ -6,21 +6,8 @@ h2database pour avoir une base de données en mémoire directement, c'est + prat
 pour voir les recettes avec swagger : http://localhost:8081/swagger-ui/index.html
 Exemple du json pour ajouter une recette :
 {
-"id": 0,
-"nom": "steak frite",
-"description": "miam",
-"ingredients": [
-{
-"id": 1,
-"nom": "steak",
-"quantite": "200g"
-},
-{
-"id": 2,
-"nom": "frites",
-"quantite": "150g"
-}
-]
+"nom": "Lasagnes à la Bolognaise",
+"description": "Recette traditionnelle italienne"
 }
 
 sinon : http://localhost:8081/api/recettes
