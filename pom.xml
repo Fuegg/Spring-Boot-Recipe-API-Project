@@ -140,7 +140,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
-            
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
@@ -155,11 +155,28 @@
                     </tags>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>com.qulice</groupId>
                 <artifactId>qulice-maven-plugin</artifactId>
                 <version>0.24.3</version>
-                </plugin>
+                <configuration>
+                    <license>file:${basedir}/LICENSE.txt</license>
+                    <excludes>
+                        <exclude>dependencies:.*</exclude>
+                        <exclude>duplicatefinder:.*</exclude>
+                        <exclude>checkstyle:/src/test/java/chanetchauvet/archi_logiciel_qualite/controller/command/RecetteCommandControllerTest.java</exclude>
+                        <exclude>checkstyle:/src/test/java/chanetchauvet/archi_logiciel_qualite/controller/query/IngredientQueryControllerTest.java</exclude>
+                    </excludes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 </project>
