@@ -4,6 +4,24 @@ server:
 spring:
     application:
         name: Archi_logiciel_qualite
+
+    h2:
+        console:
+            enabled: true
+            path: /h2-console
+            settings:
+                web-allow-others: true
+    datasource:
+        # On fixe le nom de la BDD à 'testdb' pour ne pas avoir d'UUID aléatoire
+        url: jdbc:h2:mem:testdb
+        driverClassName: org.h2.Driver
+        username: sa
+        password:
+    jpa:
+        database-platform: org.hibernate.dialect.H2Dialect
+        hibernate:
+            ddl-auto: update
+
     kafka:
         bootstrap-servers: localhost:9092
         producer:

@@ -3,6 +3,7 @@
  */
 package chanetchauvet.archi_logiciel_qualite.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,6 +17,7 @@ import org.jmolecules.ddd.annotation.Identity;
 
 /**
  * Représente une recette de cuisine.
+ *
  * @since 0.0.1
  */
 @Entity
@@ -29,27 +31,35 @@ public final class Recette {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Identity
+    @Schema(
+        description = "Identifiant unique de la recette",
+        example = "1",
+        accessMode = Schema.AccessMode.READ_ONLY
+    )
     private Long id;
 
     /**
      * Nom de la recette.
      */
     @NotBlank(message = "Le nom de la recette ne peut pas être vide")
+    @Schema(description = "Nom du plat", example = "Pâtes Carbonara")
     private String nom;
 
     /**
      * Description détaillée de la recette.
      */
+    @Schema(description = "Description courte", example = "La vraie recette")
     private String description;
 
     /**
-     * Liste des ingrédients nécessaires.
+     * Liste des ingrédients composants la recette.
      */
     @OneToMany(
         mappedBy = "recette",
         cascade = CascadeType.ALL,
         orphanRemoval = true
     )
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     private List<Ingredient> ingredients;
 
     /**

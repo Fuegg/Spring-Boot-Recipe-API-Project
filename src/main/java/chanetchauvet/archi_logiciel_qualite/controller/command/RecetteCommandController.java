@@ -7,9 +7,9 @@ import chanetchauvet.archi_logiciel_qualite.model.Recette;
 import chanetchauvet.archi_logiciel_qualite.service.command.RecetteCommandService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -46,18 +46,17 @@ public final class RecetteCommandController {
     }
 
     /**
-     * Met à jour une recette existante.
-     * @param id L'identifiant de la recette à mettre à jour.
-     * @param recette Les nouvelles données de la recette.
+     * Mise à jour partielle d'une recette (PATCH).
+     * @param id L'identifiant de la recette.
+     * @param recette Les champs à modifier.
      * @return La recette mise à jour.
      */
-    @PutMapping("/{id}")
-    public Recette update(
+    @PatchMapping("/{id}")
+    public Recette patch(
         @PathVariable final Long id,
-        @RequestBody @Valid final Recette recette
+        @RequestBody final Recette recette
     ) {
-        recette.setId(id);
-        return this.service.save(recette);
+        return this.service.patch(id, recette);
     }
 
     /**
